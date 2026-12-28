@@ -5,21 +5,17 @@ import API from "../services/api";
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(() => {
-        const savedUser = localStorage.getItem("user");
-        return savedUser ? JSON.parse(savedUser) : null;
-    });
-
-    const [token, setToken] = useState(() => {
-        return localStorage.getItem("token");
-    });
-
+    const [user, setUser] = useState(null);
+    const [token, setToken] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-    // Verify existing login when the application starts
     useEffect(() => {
         const verifyUser = async () => {
-            if (!token) {
+            const savedToken = localStorage.getItem("token");
+
+            if (!savedToken) {
+                localStorage.removeItem("user");
                 setLoading(false);
                 return;
             }
@@ -27,13 +23,16 @@ export const AuthProvider = ({ children }) => {
             try {
                 const response = await API.get("/api/auth/me", {
                     headers: {
-                        Authorization: `Bearer ${token}`,
+                        Authorization: `Bearer ${savedToken}`,
                     },
                 });
 
                 const verifiedUser = response.data.user;
 
+                setToken(savedToken);
                 setUser(verifiedUser);
+                setIsAuthenticated(true);
+
                 localStorage.setItem(
                     "user",
                     JSON.stringify(verifiedUser)
@@ -49,6 +48,7 @@ export const AuthProvider = ({ children }) => {
 
                 setToken(null);
                 setUser(null);
+                setIsAuthenticated(false);
             } finally {
                 setLoading(false);
             }
@@ -57,22 +57,22 @@ export const AuthProvider = ({ children }) => {
         verifyUser();
     }, []);
 
-    // Login user
     const login = (userData, userToken) => {
         localStorage.setItem("token", userToken);
         localStorage.setItem("user", JSON.stringify(userData));
 
         setToken(userToken);
         setUser(userData);
+        setIsAuthenticated(true);
     };
 
-    // Logout user
     const logout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
 
         setToken(null);
         setUser(null);
+        setIsAuthenticated(false);
     };
 
     return (
@@ -82,7 +82,7 @@ export const AuthProvider = ({ children }) => {
                 setUser,
                 token,
                 loading,
-                isAuthenticated: Boolean(token && user),
+                isAuthenticated,
                 login,
                 logout,
             }}
