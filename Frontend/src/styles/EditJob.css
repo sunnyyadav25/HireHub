@@ -23,7 +23,7 @@
 }
 
 .edit-job-back:hover {
-    color: #d96e43;
+    color:  #1d4ed8;
 }
 
 .edit-job-header {
@@ -111,7 +111,7 @@
 .edit-job-field input:focus,
 .edit-job-field select:focus,
 .edit-job-field textarea:focus {
-    border-color: #d96e43;
+    border-color: #1d4ed8;
     box-shadow: 0 0 0 3px rgba(217, 110, 67, 0.12);
 }
 
@@ -148,7 +148,7 @@
 }
 
 .edit-job-skill-input input:focus {
-    border-color: #d96e43;
+    border-color:  #1d4ed8;
     box-shadow: 0 0 0 3px rgba(217, 110, 67, 0.12);
 }
 
@@ -162,7 +162,7 @@
     border: none;
     border-radius: 7px;
     background: #fbece6;
-    color: #c45d36;
+    color:  #1d4ed8;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
@@ -187,7 +187,7 @@
     padding: 8px 12px;
     border-radius: 6px;
     background: #fbece6;
-    color: #a94e2d;
+    color:  #1d4ed8;
     font-size: 13px;
     font-weight: 500;
 }
@@ -199,7 +199,7 @@
     padding: 0;
     border: none;
     background: transparent;
-    color: #a94e2d;
+    color:  #1d4ed8;
     cursor: pointer;
 }
 
@@ -246,8 +246,8 @@
 }
 
 .edit-job-submit {
-    border: 1px solid #d96e43;
-    background: #d96e43;
+    border: 1px solid  #1d4ed8;
+    background: #1d4ed8;
     color: #fff;
 }
 
